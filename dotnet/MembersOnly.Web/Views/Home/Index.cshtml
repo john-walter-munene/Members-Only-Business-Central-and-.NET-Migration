@@ -1,8 +1,30 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
+    // Read the status the controller loaded from Business Central.
+    var status = ViewBag.MembershipStatus as string;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h1>Members Only</h1>
+
+@if (User.Identity?.IsAuthenticated != true)
+{
+    <p>You need to log in to write a message.</p>
+    <a asp-controller="Account" asp-action="Login">Sign In</a>
+}
+else if (status == "Member")
+{
+    <p>You are a member. You can see authors and dates.</p>
+}
+else if (status == "Pending")
+{
+    <p>Welcome back. Join the club with the membership passcode to see authors and dates.</p>
+    <a asp-controller="Membership" asp-action="Activate">Become a Member</a>
+}
+else if (status == "Suspended")
+{
+    <p>Your membership is suspended. Contact an administrator.</p>
+}
+else
+{
+    <p>We could not load your membership status. Try again later.</p>
+}
