@@ -5,5 +5,9 @@ permissionset 50220 "Members Integration"
 
     Permissions =
         tabledata "Club Member" = RIMD,
-        page "Club Members API" = X;
+        tabledata "Club Membership Setup" = R,
+        tabledata "Club Activation Buffer" = RIMD,
+        codeunit "Membership Management" = X,
+        page "Club Members API" = X,
+        page "Club Activation API" = X;
 }

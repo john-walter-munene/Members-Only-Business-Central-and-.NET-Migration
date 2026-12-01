@@ -1,0 +1,16 @@
+@model MembersOnly.Web.Models.ActivateViewModel
+@{
+    ViewData["Title"] = "Activate Membership";
+}
+
+<h1>Activate Membership</h1>
+
+<form asp-action="Activate" method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <label asp-for="Passcode"></label>
+    <input asp-for="Passcode" />
+    <span asp-validation-for="Passcode"></span>
+
+    <button type="submit">Activate</button>
+</form>
